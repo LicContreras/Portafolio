@@ -415,6 +415,12 @@
     transform: none;
   }
 
+  .animate-pulse-red,
+  .animate-pulse-glow,
+  .animate-pulse-white {
+    animation: none !important;
+  }
+
   ::view-transition-old(page-main),
   ::view-transition-new(page-main) {
     animation: none !important;

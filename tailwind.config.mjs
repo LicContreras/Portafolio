@@ -93,10 +93,15 @@ export default {
           "0%, 100%": { opacity: "0.5", transform: "scale(1)" },
           "50%": { opacity: "1", transform: "scale(1.2)" },
         },
+        "pulse-white": {
+          "0%, 100%": { opacity: "0.35", transform: "scale(1)" },
+          "50%": { opacity: "0.85", transform: "scale(1.04)" },
+        },
       },
       animation: {
         "pulse-glow": "pulse-glow 4s ease-in-out infinite",
         "pulse-red": "pulse-red 3s infinite ease-in-out",
+        "pulse-white": "pulse-white 3s ease-in-out infinite",
       },
     },
   },

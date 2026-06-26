@@ -1,4 +1,10 @@
-<section class="py-section-gap greca-bg">
+---
+import SectionImage from "./SectionImage.astro";
+import { siteConfig } from "../config/site";
+---
+
+<section class="relative py-section-gap greca-bg overflow-x-clip">
+  <div class="relative z-10">
   <div class="mb-section-gap">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
       <div class="max-w-2xl">
@@ -7,9 +13,12 @@
           Formación <span class="text-primary italic">Vanguardista</span> y Maestría Técnica.
         </h2>
       </div>
-      <div class="hidden md:block text-right">
-        <p class="text-label-caps font-label-caps text-on-surface-variant opacity-50 mb-1">CÓDIGO DE DEFENSA</p>
-        <p class="font-mono text-primary">RC-2024-LEGAL-TECH</p>
+      <div class="hidden md:flex flex-col items-end gap-3 shrink-0">
+        <SectionImage src={siteConfig.educationImage} alt="Campus universitario UNAM" />
+        <div class="text-right">
+          <p class="text-label-caps font-label-caps text-on-surface-variant opacity-50 mb-1">CÓDIGO DE DEFENSA</p>
+          <p class="font-mono text-primary">RC-2024-LEGAL-TECH</p>
+        </div>
       </div>
     </div>
   </div>
@@ -57,5 +66,6 @@
         Especialización en la convergencia de la ley y la tecnología. Estudio avanzado de ciberseguridad legal, propiedad intelectual en la era de la IA, smart contracts y litigio en entornos digitales.
       </p>
     </div>
+  </div>
   </div>
 </section>

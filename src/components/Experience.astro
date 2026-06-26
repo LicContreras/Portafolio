@@ -1,8 +1,10 @@
+---
+import SectionImage from "./SectionImage.astro";
+import { siteConfig } from "../config/site";
+---
+
 <section class="relative py-16 md:py-20 lg:py-section-gap greca-digital overflow-x-clip">
-  <div class="absolute top-40 right-10 w-64 h-64 opacity-20 pointer-events-none hidden lg:block">
-    <div class="w-full h-full border border-primary/30 rounded-full animate-pulse-red"></div>
-  </div>
-  <div>
+  <div class="relative z-10">
     <div class="mb-10 md:mb-12 lg:mb-section-gap flex flex-col lg:flex-row lg:justify-between lg:items-end gap-4 md:gap-5 lg:gap-gutter">
       <div class="max-w-2xl min-w-0">
         <span class="font-label-caps text-[11px] md:text-label-caps text-primary uppercase tracking-[0.3em] mb-3 md:mb-4 block">02 / Trayectoria</span>
@@ -17,9 +19,12 @@
           <span class="font-label-caps text-[10px] md:text-label-caps text-on-surface-variant uppercase">Periodo Profesional</span>
         </div>
       </div>
-      <div class="hidden lg:block text-right shrink-0">
-        <span class="font-stat-lg text-stat-lg text-primary block">2022 — 2026</span>
-        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Periodo Profesional</span>
+      <div class="hidden lg:flex flex-col items-end gap-3 shrink-0">
+        <SectionImage src={siteConfig.experienceImage} alt="Biblioteca jurídica y documentación legal" />
+        <div class="text-right">
+          <span class="font-stat-lg text-stat-lg text-primary block">2022 — 2026</span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Periodo Profesional</span>
+        </div>
       </div>
     </div>
 
