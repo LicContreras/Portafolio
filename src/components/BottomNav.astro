@@ -1,0 +1,165 @@
+---
+import { navLinks, routes, getActiveRoute } from "../lib/navigation";
+
+const activeRoute = getActiveRoute(Astro.url.pathname, import.meta.env.BASE_URL);
+---
+
+<nav
+  transition:persist="bottom-nav"
+  class="md:hidden fixed inset-x-0 bottom-0 z-[200] w-full max-w-full box-border grid grid-cols-5 items-stretch bg-surface-container-lowest/95 backdrop-blur-xl border-t border-primary-container/20 px-1 sm:px-2 pt-2 pb-safe shadow-[0_-4px_24px_rgba(178,30,41,0.2)]"
+  aria-label="Navegación móvil"
+  id="bottomNav"
+>
+  {
+    navLinks.map((item) => {
+      const isActive = item.routeId === activeRoute;
+      return (
+        <a
+          class:list={[
+            "bottom-nav-item relative flex flex-col items-center justify-center gap-0.5 py-1 min-w-0 overflow-hidden",
+            isActive ? "text-primary is-active" : "text-on-surface-variant/70 hover:text-primary active:text-primary",
+          ]}
+          href={item.href}
+          data-route-id={item.routeId}
+        >
+          <span class="nav-tap-bg" aria-hidden="true"></span>
+          <span class="nav-tap-ripple" aria-hidden="true"></span>
+          <span class="nav-tap-ring" aria-hidden="true"></span>
+          <span
+            class:list={[
+              "nav-indicator absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-primary origin-center transition-all duration-300",
+              isActive ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0",
+            ]}
+            aria-hidden="true"
+          />
+          <span
+            class:list={[
+              "bottom-nav-icon material-symbols-outlined text-[22px] leading-none transition-colors duration-300",
+              isActive ? "nav-icon-active scale-110" : "",
+            ]}
+          >
+            {item.icon}
+          </span>
+          <span
+            class:list={[
+              "bottom-nav-label font-label-caps text-[8px] uppercase leading-tight text-center w-full px-0.5 transition-all duration-300",
+              isActive ? "font-bold tracking-wider" : "",
+            ]}
+          >
+            {item.label}
+          </span>
+        </a>
+      );
+    })
+  }
+</nav>
+
+<script>
+  function normalizeNavPath(pathname: string): string {
+    const path = pathname.replace(/\/index\.html$/, "/").replace(/\/$/, "") || "/";
+    return path;
+  }
+
+  function isNavLinkActive(link: HTMLAnchorElement): boolean {
+    return normalizeNavPath(new URL(link.href).pathname) === normalizeNavPath(window.location.pathname);
+  }
+
+  function updateBottomNavActive() {
+    const nav = document.getElementById("bottomNav");
+    if (!nav) return;
+
+    nav.querySelectorAll<HTMLAnchorElement>("a[data-route-id]").forEach((link) => {
+      const isActive = isNavLinkActive(link);
+      const icon = link.querySelector<HTMLElement>(".bottom-nav-icon");
+      const label = link.querySelector<HTMLElement>(".bottom-nav-label");
+      const indicator = link.querySelector<HTMLElement>(".nav-indicator");
+
+      link.classList.toggle("text-primary", isActive);
+      link.classList.toggle("is-active", isActive);
+      link.classList.toggle("text-on-surface-variant/70", !isActive);
+
+      icon?.classList.toggle("nav-icon-active", isActive);
+      icon?.classList.toggle("scale-110", isActive);
+
+      label?.classList.toggle("font-bold", isActive);
+      label?.classList.toggle("tracking-wider", isActive);
+
+      indicator?.classList.toggle("opacity-100", isActive);
+      indicator?.classList.toggle("scale-x-100", isActive);
+      indicator?.classList.toggle("opacity-0", !isActive);
+      indicator?.classList.toggle("scale-x-0", !isActive);
+    });
+  }
+
+  const TAP_ANIMATION_MS = 620;
+
+  function playBottomNavTap(link: HTMLAnchorElement) {
+    link.classList.remove("is-tapping");
+    void link.offsetWidth;
+    link.classList.add("is-tapping");
+
+    const previousTimer = Number(link.dataset.tapTimer ?? 0);
+    if (previousTimer) window.clearTimeout(previousTimer);
+
+    link.dataset.tapTimer = String(
+      window.setTimeout(() => {
+        link.classList.remove("is-tapping");
+        delete link.dataset.tapTimer;
+      }, TAP_ANIMATION_MS),
+    );
+  }
+
+  const FAB_TAP_MS = 520;
+
+  function playFabTap(button: HTMLAnchorElement) {
+    button.classList.remove("is-tapping");
+    void button.offsetWidth;
+    button.classList.add("is-tapping");
+
+    const previousTimer = Number(button.dataset.tapTimer ?? 0);
+    if (previousTimer) window.clearTimeout(previousTimer);
+
+    button.dataset.tapTimer = String(
+      window.setTimeout(() => {
+        button.classList.remove("is-tapping");
+        delete button.dataset.tapTimer;
+      }, FAB_TAP_MS),
+    );
+  }
+
+  function initBottomNavTapAnimation() {
+    const nav = document.getElementById("bottomNav");
+    if (!nav || nav.dataset.tapBound) return;
+    nav.dataset.tapBound = "true";
+
+    nav.querySelectorAll<HTMLAnchorElement>("a[data-route-id]").forEach((link) => {
+      link.addEventListener("pointerdown", () => playBottomNavTap(link));
+    });
+  }
+
+  function initFabTap() {
+    const fab = document.getElementById("fabContact");
+    if (!(fab instanceof HTMLAnchorElement) || fab.dataset.tapBound) return;
+    fab.dataset.tapBound = "true";
+    fab.addEventListener("pointerdown", () => playFabTap(fab));
+  }
+
+  function initBottomNav() {
+    updateBottomNavActive();
+    initBottomNavTapAnimation();
+    initFabTap();
+  }
+
+  document.addEventListener("DOMContentLoaded", initBottomNav);
+  document.addEventListener("astro:page-load", initBottomNav);
+</script>
+
+<a
+  transition:persist="fab-contact"
+  class="fab-contact fixed bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))] right-5 md:right-6 lg:right-8 z-[90] w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center brillo-nodo transition-all duration-300 hidden md:flex"
+  href={routes.contacto}
+  aria-label="Contactar"
+  id="fabContact"
+>
+  <span class="material-symbols-outlined">chat_bubble</span>
+</a>

@@ -1,0 +1,195 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import { siteConfig, getSiteOrigin } from "../config/site";
+import { assetUrl } from "../lib/assets";
+import Header from "../components/Header.astro";
+import BottomNav from "../components/BottomNav.astro";
+
+interface Props {
+  description?: string;
+}
+
+const { description = siteConfig.description } = Astro.props;
+const faviconUrl = assetUrl("favicon.svg");
+
+const siteOrigin = getSiteOrigin();
+const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/, "/");
+const canonicalUrl = new URL(canonicalPath, `${siteOrigin}/`).href;
+---
+
+<!doctype html>
+<html class="dark md:scroll-smooth" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={siteConfig.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={siteConfig.profileImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteConfig.title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={siteConfig.profileImage} />
+    <link rel="icon" href={faviconUrl} type="image/svg+xml" />
+    <title transition:persist="site-title">{siteConfig.title}</title>
+    <ClientRouter />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-background text-on-background font-body-base selection:bg-primary-container selection:text-on-primary-container w-full max-w-full min-h-screen"
+  >
+    <Header />
+    <slot />
+    <BottomNav />
+
+    <script>
+      function initGlassReveal(skipEntryAnimation: boolean) {
+        const isMobile = window.matchMedia("(max-width: 767px)").matches;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("opacity-100", "translate-y-0");
+                entry.target.classList.remove("opacity-0", "translate-y-10");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        document.querySelectorAll(".glass-panel.reveal").forEach((card, index) => {
+          if (isMobile) {
+            if (skipEntryAnimation) {
+              card.classList.add("opacity-100", "translate-y-0");
+              return;
+            }
+
+            card.classList.add("reveal-stagger");
+            if (card instanceof HTMLElement) {
+              card.style.setProperty("--reveal-delay", `${index * 90}ms`);
+            }
+            return;
+          }
+
+          if (!card.classList.contains("opacity-0")) {
+            card.classList.add("opacity-0", "translate-y-10", "transition-all", "duration-700");
+          }
+
+          const rect = card.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (inView) {
+            card.classList.add("opacity-100", "translate-y-0");
+            card.classList.remove("opacity-0", "translate-y-10");
+            return;
+          }
+
+          observer.observe(card);
+        });
+      }
+
+      function initProgressBars() {
+        const bars = document.querySelectorAll<HTMLElement>(".progress-glow");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+                const target = entry.target;
+                const finalWidth = target.dataset.width ?? target.style.width;
+                if (finalWidth) target.style.width = finalWidth;
+              }
+            });
+          },
+          { threshold: 0.5 },
+        );
+
+        bars.forEach((bar) => {
+          if (bar.dataset.initialized) return;
+          bar.dataset.initialized = "true";
+          const finalWidth = bar.style.width || bar.className.match(/w-\[(\d+%)\]/)?.[1] || "100%";
+          bar.dataset.width = finalWidth.includes("%") ? finalWidth : `${finalWidth}`;
+          bar.style.width = "0%";
+          observer.observe(bar);
+        });
+      }
+
+      function initParallax() {
+        document.addEventListener(
+          "mousemove",
+          (e) => {
+            const glow = document.querySelector<HTMLElement>(".hero-glow");
+            if (glow) {
+              const x = e.clientX;
+              const y = e.clientY;
+              glow.style.transform = `translate(${(x - window.innerWidth / 2) * 0.05}px, ${(y - window.innerHeight / 2) * 0.05}px)`;
+            }
+
+            const xRatio = e.clientX / window.innerWidth;
+            const yRatio = e.clientY / window.innerHeight;
+            document.body.style.backgroundPosition = `${xRatio * 10}px ${yRatio * 10}px`;
+          },
+          { passive: true },
+        );
+      }
+
+      function initGlassHover() {
+        document.querySelectorAll(".glass-panel.interactive").forEach((card) => {
+          if (card instanceof HTMLElement && card.dataset.hoverBound) return;
+          if (card instanceof HTMLElement) card.dataset.hoverBound = "true";
+
+          card.addEventListener("mouseenter", () => {
+            (card as HTMLElement).style.borderColor = "rgba(178, 30, 41, 0.6)";
+            (card as HTMLElement).style.boxShadow = "0 0 20px rgba(178, 30, 41, 0.15)";
+          });
+          card.addEventListener("mouseleave", () => {
+            (card as HTMLElement).style.borderColor = "rgba(178, 30, 41, 0.25)";
+            (card as HTMLElement).style.boxShadow = "none";
+          });
+        });
+      }
+
+      function initServiceItems(skipEntryAnimation: boolean) {
+        document.querySelectorAll(".service-item").forEach((item) => {
+          if (skipEntryAnimation) {
+            item.classList.add("service-item-ready");
+          }
+        });
+      }
+
+      function init() {
+        const skipEntryAnimation = document.body.dataset.clientNavReady === "true";
+        document.body.dataset.clientNavReady = "true";
+        initGlassReveal(skipEntryAnimation);
+        initServiceItems(skipEntryAnimation);
+        initProgressBars();
+        initGlassHover();
+      }
+
+      let parallaxBound = false;
+      function initOnce() {
+        init();
+        if (!parallaxBound) {
+          initParallax();
+          parallaxBound = true;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", initOnce);
+      document.addEventListener("astro:page-load", initOnce);
+    </script>
+  </body>
+</html>

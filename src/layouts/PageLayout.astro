@@ -1,0 +1,25 @@
+---
+import Layout from "./Layout.astro";
+import { pageTransition } from "../lib/pageTransition";
+
+interface Props {
+  description?: string;
+}
+
+const { description } = Astro.props;
+---
+
+<Layout description={description}>
+  <main
+    transition:name="page-main"
+    transition:animate={pageTransition}
+    class="relative w-full max-w-full min-h-screen pt-16 pb-32 md:pb-16"
+  >
+    <div class="fixed inset-0 z-0 pointer-events-none greca-pattern opacity-30"></div>
+    <div class="relative w-full max-w-full">
+      <div class="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-8 lg:px-margin-desktop box-border">
+        <slot />
+      </div>
+    </div>
+  </main>
+</Layout>

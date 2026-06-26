@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Ramsés Contreras">
+  <rect width="32" height="32" rx="6" fill="#131316"/>
+  <g fill="#ffb3af" transform="translate(4 4) scale(1)">
+    <path d="M5.24 8.07 8.07 5.24 22.21 19.38 19.38 22.21z"/>
+    <path d="M12.32 1 18 6.66 15.17 9.49 9.49 3.83z"/>
+    <path d="M3.83 9.48 9.49 15.14 6.66 17.97 1 12.31z"/>
+  </g>
+</svg>

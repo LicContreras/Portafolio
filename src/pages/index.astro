@@ -1,0 +1,17 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Dossier from "../components/Dossier.astro";
+import { siteConfig } from "../config/site";
+---
+
+<PageLayout description={siteConfig.description}>
+  <div class="min-h-[calc(100dvh-4rem-5.5rem)] md:min-h-0 md:py-6 lg:min-h-[calc(100dvh-4rem)] lg:py-0 flex flex-col w-full max-w-full">
+    <div class="md:my-0 lg:my-auto w-full max-w-full min-w-0">
+      <Hero />
+      <Services compact />
+    </div>
+  </div>
+  <Dossier />
+</PageLayout>
