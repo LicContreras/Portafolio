@@ -32,8 +32,8 @@ jobs:
 
       - name: Build
         env:
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-          BASE_PATH: /PortafolioContre
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://liccontreras.github.io' }}
+          BASE_PATH: /Portafolio
         run: npm run build
 
       - name: Upload artifact

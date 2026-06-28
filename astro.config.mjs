@@ -1,10 +1,11 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 
-const basePath = process.env.BASE_PATH ?? "/PortafolioContre";
+const basePath = process.env.BASE_PATH ?? "/Portafolio";
+const siteUrl = process.env.PUBLIC_SITE_URL ?? "https://liccontreras.github.io";
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL ?? "https://CesarEduL.github.io",
+  site: siteUrl,
   base: basePath,
   integrations: [tailwind({ applyBaseStyles: false })],
   output: "static",

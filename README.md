@@ -30,4 +30,4 @@ npm run preview
 
 ## Despliegue
 
-El workflow en `.github/workflows/deploy.yml` publica en GitHub Pages con `BASE_PATH=/PortafolioContre`.
+El workflow en `.github/workflows/deploy.yml` publica en GitHub Pages con `BASE_PATH=/Portafolio`.
