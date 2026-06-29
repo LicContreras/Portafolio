@@ -7,9 +7,10 @@ const activeRoute = getActiveRoute(Astro.url.pathname, import.meta.env.BASE_URL)
 
 <header
   transition:persist="main-nav"
-  class="fixed inset-x-0 top-0 w-full max-w-full z-50 bg-surface/65 dark:bg-surface-dim/65 backdrop-blur-md border-b border-outline-variant/25 h-16 flex justify-between items-center px-margin-mobile md:px-8 lg:px-margin-desktop box-border gap-3"
+  class="fixed inset-x-0 top-0 w-full max-w-full z-50 bg-surface/65 dark:bg-surface-dim/65 backdrop-blur-md border-b border-outline-variant/25 h-16 box-border"
   id="mainNav"
 >
+  <div class="site-container h-full flex justify-between items-center gap-3">
   <a class="flex items-center gap-2 sm:gap-3 hover:opacity-90 transition-opacity min-w-0" href={routes.home}>
     <span class="material-symbols-outlined text-primary text-2xl shrink-0">gavel</span>
     <span class="text-headline-md font-headline-md text-primary tracking-tighter uppercase whitespace-nowrap">
@@ -43,6 +44,7 @@ const activeRoute = getActiveRoute(Astro.url.pathname, import.meta.env.BASE_URL)
       account_balance_wallet
     </a>
   </nav>
+  </div>
 </header>
 
 <script>

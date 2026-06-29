@@ -18,6 +18,16 @@
   }
 }
 
+@layer components {
+  .site-container {
+    @apply w-full max-w-content mx-auto box-border px-margin-mobile md:px-8 lg:px-margin-desktop xl:px-margin-xl 2xl:px-margin-2xl min-[2200px]:px-24;
+  }
+
+  .site-container-bleed {
+    @apply -mx-margin-mobile md:-mx-8 lg:-mx-margin-desktop xl:-mx-margin-xl 2xl:-mx-margin-2xl min-[2200px]:-mx-24 px-margin-mobile md:px-8 lg:px-margin-desktop xl:px-margin-xl 2xl:px-margin-2xl min-[2200px]:px-24;
+  }
+}
+
 @layer utilities {
   .glass-panel {
     background: rgba(10, 17, 40, 0.65);

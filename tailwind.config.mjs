@@ -60,11 +60,16 @@ export default {
         full: "0.75rem",
       },
       spacing: {
-        "margin-desktop": "48px",
+        "margin-desktop": "40px",
+        "margin-xl": "48px",
+        "margin-2xl": "56px",
         gutter: "24px",
         "margin-mobile": "16px",
         "section-gap": "128px",
         unit: "4px",
+      },
+      maxWidth: {
+        content: "1920px",
       },
       fontFamily: {
         "body-base": ["Space Grotesk", "sans-serif"],
