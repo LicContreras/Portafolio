@@ -1,25 +1,29 @@
 ---
+import { siteConfig } from "../config/site";
+import { getImage } from "astro:assets";
+import office from "../assets/despacho.png";
 import Layout from "./Layout.astro";
-import { pageTransition } from "../lib/pageTransition";
+import { routes } from "../lib/navigation";
+import { ArrowUpRight } from "@lucide/astro";
 
 interface Props {
-  description?: string;
+  title: string;
+  description: string;
 }
-
-const { description } = Astro.props;
+const { title, description } = Astro.props;
+const cover = await getImage({ src: office, width: 1200, format: "webp" });
 ---
-
-<Layout description={description}>
-  <main
-    transition:name="page-main"
-    transition:animate={pageTransition}
-    class="relative w-full max-w-full min-h-screen pt-16 pb-32 md:pb-16"
-  >
-    <div class="fixed inset-0 z-0 pointer-events-none greca-pattern opacity-30"></div>
-    <div class="relative w-full max-w-full">
-      <div class="site-container">
-        <slot />
-      </div>
+<Layout title={title} description={description}>
+  <section class="page-title" style={{ "--desk": "url(" + cover.src + ")" }}>
+    <div class="wrap">
+      <div class="kicker">Lic. {siteConfig.name}</div>
+      <h1>{title}</h1>
     </div>
-  </main>
+  </section>
+  <div class="wrap page-content"><slot /></div>
+  {Astro.url.pathname.replace(/\/$/,"") !== routes.contacto.replace(/\/$/,"") && (
+    <div class="wrap next">
+      <a class="action" href={routes.contacto}>Solicitar consulta <ArrowUpRight size={20}/></a>
+    </div>
+  )}
 </Layout>
